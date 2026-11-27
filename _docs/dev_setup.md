@@ -11,6 +11,13 @@ To set up the ArtCraft development environment,  install the following:
 2. [Install npm](https://nodejs.org/en/download) or [nvm](https://github.com/nvm-sh/nvm). (Node version `v24.13.0` works at time of writing.) 
 3. The frontend's Nx and Vite dependencies are installed locally with npm; a global Nx installation is not required for the combined Unix launcher.
 4. [Install Tauri CLI](https://v2.tauri.app/reference/cli/). (Version `tauri-cli 2.10.0` works at time of writing.)
+5. On Linux, install the system packages the Rust build needs. On Ubuntu 24.04:
+
+   ```bash
+   sudo apt install build-essential pkg-config cmake libclang-dev libwebkit2gtk-4.1-dev libdbus-1-dev
+   ```
+
+   `libwebkit2gtk-4.1-dev` brings in the GTK and libsoup headers; without it the build stops in a GTK `-sys` crate such as `gdk-sys` with a `pkg-config` error. `cmake` and `libclang-dev` are for `boring-sys2`, which compiles BoringSSL from source and generates its bindings. Release packaging needs more; see the package list in `.github/workflows/artcraft-linux-publish.yml`. For other distributions, see [Tauri's prerequisites](https://v2.tauri.app/start/prerequisites/).
 
 **Mac and Linux Development** 
 
